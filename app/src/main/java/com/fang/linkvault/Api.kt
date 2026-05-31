@@ -1,4 +1,4 @@
 package com.fang.linkvault
 
 
-const val REGISTER_API = "/auth/register"
+const val REGISTER_API = "auth/register"

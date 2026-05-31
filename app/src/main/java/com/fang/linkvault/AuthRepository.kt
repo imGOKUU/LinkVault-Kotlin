@@ -5,5 +5,7 @@ interface AuthRepository {
          name:String,
          email:String,
          password:String,
+         onSuccess:()->Unit,
+         onError: ()->Unit
     )
 }

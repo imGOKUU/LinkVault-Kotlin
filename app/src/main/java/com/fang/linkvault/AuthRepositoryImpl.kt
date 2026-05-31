@@ -1,8 +1,8 @@
 package com.fang.linkvault
 
-import androidx.compose.lint.Name
 import com.fang.linkvault.data.models.RegisterRequest
 import com.fang.linkvault.data.service.AuthService
+import java.lang.Exception
 import javax.inject.Inject
 
 internal class AuthRepositoryImpl @Inject constructor(
@@ -12,13 +12,28 @@ internal class AuthRepositoryImpl @Inject constructor(
         name: String,
         email:String,
         password:String,
+        onSuccess:()->Unit,
+        onError: ()->Unit
     ){
-        authService.register(
-            RegisterRequest(
-                name,
-                email,
-                password
+        try{
+     val response= authService.register(
+                RegisterRequest(
+                    name,
+                    email,
+                    password
+                )
             )
-        )
+if(response.isSuccessful){
+    val body = response.body()
+    println("${body?.message}")
+    onSuccess()
+}else{
+    println("Error registering user : ${response.code()}")
+    onError()
+}
+        }
+        catch (e: Exception){
+            println("failed register : ${e.message}")
+        }
     }
 }

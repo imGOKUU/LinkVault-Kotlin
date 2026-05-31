@@ -5,10 +5,15 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.room.util.TableInfo
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @Composable
 fun RegisterPage(
@@ -17,7 +22,16 @@ viewModel: AuthViewModel= hiltViewModel()
  val name = remember { mutableStateOf("") }
  val password = remember { mutableStateOf("") }
  val email = remember { mutableStateOf("") }
+    val registerSucces = remember{mutableStateOf("")}
+val authresponse = viewModel.authResponse.collectAsStateWithLifecycle()
 
+    LaunchedEffect(authresponse.value){
+        if(authresponse.value==true){
+            registerSucces.value="Register Success"
+        }else{
+            registerSucces.value="Register Failed"
+        }
+    }
 
 Column{
     TextField(
@@ -50,5 +64,10 @@ Column{
      ){
          Text("Register")
  }
+    Text("${registerSucces.value}",
+        fontSize = 12.sp,
+        fontWeight = FontWeight.Bold,
+        textAlign = TextAlign.Center,
+        color = Color.Red)
 }
 }
