@@ -1,5 +1,6 @@
 package com.fang.linkvault
 
+import com.fang.linkvault.data.models.LoginRequest
 import com.fang.linkvault.data.models.RegisterRequest
 import com.fang.linkvault.data.service.AuthService
 import java.lang.Exception
@@ -36,4 +37,28 @@ if(response.isSuccessful){
             println("failed register : ${e.message}")
         }
     }
+
+    override suspend fun login(
+        email: String,
+        password: String,
+        onSuccess: () -> Unit,
+        onError: () -> Unit
+    ) {
+try {
+    val response = authService.login(LoginRequest(email, password))
+    if(response.isSuccessful){
+        val body = response.body()
+
+        println("${body?.message}")
+        onSuccess()
+    }else{
+        println("Error logging in : ${response.code()}")
+        onError()
+    }
+}catch (e: Exception){
+
+}
+    }
+
+
 }

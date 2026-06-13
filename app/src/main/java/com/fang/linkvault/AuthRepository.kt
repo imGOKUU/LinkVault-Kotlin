@@ -8,4 +8,10 @@ interface AuthRepository {
          onSuccess:()->Unit,
          onError: ()->Unit
     )
+    suspend fun login(
+        email:String,
+        password:String,
+        onSuccess:()->Unit,
+        onError: ()->Unit
+    )
 }
