@@ -3,11 +3,13 @@ package com.fang.linkvault
 import com.fang.linkvault.data.models.LoginRequest
 import com.fang.linkvault.data.models.RegisterRequest
 import com.fang.linkvault.data.service.AuthService
+import com.fang.linkvault.data.service.TokenManager
 import java.lang.Exception
 import javax.inject.Inject
 
 internal class AuthRepositoryImpl @Inject constructor(
     private val authService: AuthService,
+    private val tokenManager: TokenManager
 ) : AuthRepository{
     override  suspend fun register(
         name: String,
@@ -48,8 +50,12 @@ try {
     val response = authService.login(LoginRequest(email, password))
     if(response.isSuccessful){
         val body = response.body()
-
         println("${body?.message}")
+        if(body?.token != null){
+            tokenManager.saveToken(body.token)
+        }else{
+            println("No token found")
+        }
         onSuccess()
     }else{
         println("Error logging in : ${response.code()}")

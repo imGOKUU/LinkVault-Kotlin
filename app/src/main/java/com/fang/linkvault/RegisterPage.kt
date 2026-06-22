@@ -165,7 +165,10 @@ fun loginUi(viewModel: AuthViewModel,email: MutableState<String>,password: Mutab
 
                 onClick =
                     {
-
+                       viewModel.loginuser(
+                            email.value,
+                           password.value
+                        )
                     },
                 enabled = password.value.isNotEmpty() && email.value.isNotEmpty(),
             ) {

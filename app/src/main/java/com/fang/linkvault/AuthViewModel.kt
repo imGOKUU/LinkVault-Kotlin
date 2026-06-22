@@ -37,4 +37,21 @@ class AuthViewModel @Inject constructor(
              )
          }
     }
+    fun loginuser(
+        email:String,
+        password:String,
+    ){
+        viewModelScope.launch {
+            authRepository.login(
+                email = email,
+                password,
+                onSuccess = {
+                    println("User login successful")
+                },
+                onError = {
+                    println("User login failed")
+                }
+            )
+        }
+    }
 }
