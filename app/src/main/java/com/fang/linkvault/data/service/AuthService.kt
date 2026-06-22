@@ -2,10 +2,10 @@ package com.fang.linkvault.data.service
 
 import com.fang.linkvault.LOGIN_API
 import com.fang.linkvault.REGISTER_API
-import com.fang.linkvault.data.models.LoginRequest
-import com.fang.linkvault.data.models.LoginResponse
-import com.fang.linkvault.data.models.RegisterRequest
-import com.fang.linkvault.data.models.RegisterResponse
+import com.fang.linkvault.data.models.Login.LoginRequest
+import com.fang.linkvault.data.models.Login.LoginResponse
+import com.fang.linkvault.data.models.Register.RegisterRequest
+import com.fang.linkvault.data.models.Register.RegisterResponse
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.POST

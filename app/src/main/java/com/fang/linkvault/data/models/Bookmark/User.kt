@@ -1,4 +1,4 @@
-package com.fang.linkvault.data.models
+package com.fang.linkvault.data.models.Bookmark
 
 data class User(
     val avatar: Any,

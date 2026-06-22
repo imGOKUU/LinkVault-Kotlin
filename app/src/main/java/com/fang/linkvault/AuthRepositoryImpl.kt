@@ -1,7 +1,7 @@
 package com.fang.linkvault
 
-import com.fang.linkvault.data.models.LoginRequest
-import com.fang.linkvault.data.models.RegisterRequest
+import com.fang.linkvault.data.models.Login.LoginRequest
+import com.fang.linkvault.data.models.Register.RegisterRequest
 import com.fang.linkvault.data.service.AuthService
 import com.fang.linkvault.data.service.TokenManager
 import java.lang.Exception

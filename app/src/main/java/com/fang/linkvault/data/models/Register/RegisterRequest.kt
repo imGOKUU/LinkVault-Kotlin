@@ -1,4 +1,4 @@
-package com.fang.linkvault.data.models
+package com.fang.linkvault.data.models.Register
 
 data class RegisterRequest(
     val name:String,

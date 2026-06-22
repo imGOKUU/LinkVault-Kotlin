@@ -1,4 +1,4 @@
-package com.fang.linkvault.data.models
+package com.fang.linkvault.data.models.Login
 
 data class LoginRequest(
     val email: String,

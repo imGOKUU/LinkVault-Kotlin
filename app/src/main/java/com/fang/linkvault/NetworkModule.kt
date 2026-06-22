@@ -2,6 +2,7 @@ package com.fang.linkvault
 
 import com.fang.linkvault.data.service.AuthInterceptor
 import com.fang.linkvault.data.service.AuthService
+import com.fang.linkvault.data.service.BookmarkService
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -17,9 +18,12 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideRetrofit(): Retrofit {
+    fun provideRetrofit(
+        okHttpClient: OkHttpClient
+    ): Retrofit {
         return Retrofit.Builder()
             .baseUrl("http://10.0.2.2:3000/api/")
+            .client(okHttpClient)
             .addConverterFactory(GsonConverterFactory.create())
             .build()
     }
@@ -38,4 +42,10 @@ return OkHttpClient.Builder().addInterceptor(authInterceptor).build()
     ): AuthService {
         return retrofit.create(AuthService::class.java)
     }
+    @Provides
+    @Singleton
+    fun provideBookmarkService(
+        retrofit: Retrofit
+    ): BookmarkService =
+        retrofit.create(BookmarkService::class.java)
 }
